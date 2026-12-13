@@ -48,15 +48,78 @@ python scripts/run_experiments.py    # outputs/experiment_*.csv|md + gambar (~10
 python scripts/make_flowchart.py     # outputs/figures/diagram_alur.png
 ```
 
-## Struktur
+## Struktur file
 
 ```
-rute/            kode sumber (D04): graph, dijkstra, tsp, cli, viz, data
-tests/           pytest: 23 fungsi tes / 41 kasus (D08)
-scripts/         pembangkit data, trace, eksperimen
-data/            nodes.csv, edges.csv, scenarios.csv (D05)
-outputs/         hasil eksperimen, trace, gambar, bukti tes & bug (D05, D06, D08)
-docs/            D01–D13: analisis, desain, laporan PDF, slide, naskah JITUS, artikel
+Project_UAS_DAA/
+└── rute-kurir-jakarta/
+    │
+    ├── README.md                      Halaman ini
+    ├── requirements.txt               Paket tambahan: matplotlib, pytest
+    ├── pytest.ini                     Pengaturan pytest
+    ├── LICENSE                        Lisensi MIT
+    ├── .gitignore                     Berkas yang tidak ikut Git
+    │
+    ├── data/                          Data masukan (sintetis, deterministik)
+    │   ├── nodes.csv                  42 lokasi: id, nama, lat, lon, peran (0 = depo)
+    │   ├── edges.csv                  79 ruas jalan: simpul asal, tujuan, jarak km
+    │   └── scenarios.csv              Skenario S1–S5 (6, 10, 13, 25, 41 titik)
+    │
+    ├── rute/                          Kode sumber algoritma (D04)
+    │   ├── __init__.py                Penanda paket Python
+    │   ├── graph.py                   Struktur graf (adjacency list), haversine, pembaca CSV
+    │   ├── dijkstra.py                Algoritma 1: Dijkstra dengan heap + rekonstruksi jalur
+    │   ├── tsp.py                     Algoritma 2 & 3: Held-Karp, Nearest Neighbor, 2-opt,
+    │   │                              brute force pembanding, validasi masukan, solve()
+    │   ├── data.py                    Daftar 42 lokasi, pembangkit ruas dan skenario
+    │   ├── cli.py                     Antarmuka baris perintah (python -m rute.cli)
+    │   └── viz.py                     Menggambar peta rute (matplotlib)
+    │
+    ├── tests/                         Pengujian otomatis (D08): 23 fungsi, 41 kasus
+    │   ├── conftest.py                Pembantu: graf acak, Floyd-Warshall sebagai pembanding
+    │   ├── test_dijkstra.py           TC01–TC06: Dijkstra vs Floyd-Warshall, kasus batas
+    │   ├── test_tsp.py                TC07–TC20: Held-Karp vs brute force, 2-opt, input tidak valid
+    │   └── test_cli.py                TC21–TC23: antarmuka baris perintah
+    │
+    ├── scripts/                       Pembuat hasil (bisa dijalankan ulang)
+    │   ├── generate_data.py           Membuat data/*.csv
+    │   ├── make_traces.py             Membuat outputs/trace/*.txt
+    │   ├── run_experiments.py         Menjalankan eksperimen, membuat CSV dan grafik
+    │   └── make_flowchart.py          Menggambar diagram alur solusi
+    │
+    ├── outputs/                       Hasil eksekusi nyata (D05, D06, D08)
+    │   ├── experiment_comparison.csv  Data mentah: 85 instans, biaya tiap metode dan waktu
+    │   ├── experiment_summary.csv     Ringkasan per k (5–15): rata-rata selisih, maksimum
+    │   ├── experiment_scaling.csv     Waktu vs ukuran input (Held-Karp, NN, 2-opt, Dijkstra)
+    │   ├── experiment_scenarios.csv   Hasil S1–S5: km dan ms per metode
+    │   ├── experiment_report.md       Gabungan tabel eksperimen dalam satu berkas
+    │   ├── test_evidence.txt          Hasil pytest -v final (semua lulus)
+    │   ├── bug_evidence/
+    │   │   ├── run1_draft_pertama.txt       Tes pada draf awal (6 tes gagal)
+    │   │   └── run2_setelah_perbaikan.txt   Tes setelah perbaikan (semua lulus)
+    │   ├── figures/
+    │   │   ├── diagram_alur.png       Diagram alur solusi
+    │   │   ├── gap_vs_k.png           Selisih NN dan NN+2-opt terhadap optimum
+    │   │   ├── waktu_vs_ukuran.png    Waktu vs jumlah titik (skala log)
+    │   │   ├── rute_S2.png            Peta rute S2 (Held-Karp, 10 titik)
+    │   │   └── rute_S4.png            Peta rute S4 (NN+2-opt, 25 titik)
+    │   └── trace/
+    │       ├── dijkstra_graf_kecil.txt    Trace Dijkstra graf 4 simpul (bisa dicek tangan)
+    │       ├── dijkstra_jakarta.txt       Trace Dijkstra dari depo pada graf Jakarta
+    │       ├── held_karp_4_titik.txt      Pengisian tabel DP Held-Karp, 4 titik
+    │       └── nn_2opt_S4.txt             Langkah pertukaran 2-opt pada skenario S4
+    │
+    └── docs/                          Dokumen UAS
+        ├── D01_analisis_kasus.md
+        ├── D02_matriks_masalah_algoritma.md
+        ├── D03_desain_solusi.md
+        ├── D06_trace_dan_kompleksitas.md
+        ├── D07_analisis_komparatif.md
+        ├── D08_test_plan_dan_evidence.md
+        ├── D09_laporan_teknis.md / .pdf
+        ├── D10_slide_presentasi.pptx
+        ├── D10_pembagian_tugas_dan_demo.md
+```
 ```
 
 ## Dokumen UAS
@@ -73,9 +136,6 @@ docs/            D01–D13: analisis, desain, laporan PDF, slide, naskah JITUS, 
 | D08 | `docs/D08_test_plan_dan_evidence.md`, `outputs/test_evidence.txt`, `outputs/bug_evidence/` |
 | D09 | `docs/D09_laporan_teknis.pdf` (+ sumber `.md`) |
 | D10 | `docs/D10_slide_presentasi.pptx`, `docs/D10_pembagian_tugas_dan_demo.md` |
-| D11 | `docs/D11_naskah_jitus.docx` (+ `.md`) |
-| D12 | `docs/D12_artikel_medium.md`, `docs/D12_linkedin_dan_bukti_publikasi.md` |
-| D13 | `docs/D13_checklist_pengumpulan.md` |
 
 ## Keterbatasan
 
