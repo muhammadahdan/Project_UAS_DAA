@@ -24,7 +24,7 @@ Rute Held-Karp rata-rata **37,1% lebih pendek** dari urutan masukan. Waktu: Held
 ## Mulai cepat
 
 ```bash
-git clone https://github.com/muhammadahdan/rute-kurir-jakarta.git
+git clone https://github.com/muhammadahdan/Project_UAS_DAA
 cd rute-kurir-jakarta
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt                       # matplotlib, pytest (Python 3.10+)
