@@ -130,10 +130,6 @@ Project_UAS_DAA/
         ├── D09_laporan_teknis.md / .pdf
         ├── D10_slide_presentasi.pptx
         ├── D10_pembagian_tugas_dan_demo.md
-        ├── D11_naskah_jitus.md / .docx
-        ├── D12_artikel_medium.md
-        ├── D12_linkedin_dan_bukti_publikasi.md
-        └── D13_checklist_pengumpulan.md
 ```
 
 ### Alur kerja antar-folder
@@ -174,9 +170,6 @@ Angka jarak (km) selalu sama; angka waktu (ms) bergantung pada komputer.
 | D08 | `docs/D08_test_plan_dan_evidence.md`, `outputs/test_evidence.txt`, `outputs/bug_evidence/` |
 | D09 | `docs/D09_laporan_teknis.pdf` (+ sumber `.md`) |
 | D10 | `docs/D10_slide_presentasi.pptx`, `docs/D10_pembagian_tugas_dan_demo.md` |
-| D11 | `docs/D11_naskah_jitus.docx` (+ `.md`) |
-| D12 | `docs/D12_artikel_medium.md`, `docs/D12_linkedin_dan_bukti_publikasi.md` |
-| D13 | `docs/D13_checklist_pengumpulan.md` |
 
 ## Keterbatasan
 
