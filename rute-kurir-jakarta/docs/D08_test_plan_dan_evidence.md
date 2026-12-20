@@ -62,3 +62,15 @@ Hasil uji ulang setelah semua perbaikan: **41 lulus, 0 gagal** (`run2_setelah_pe
 ## 4. Evaluasi performa pada variasi ukuran
 
 Lihat `outputs/experiment_scaling.csv` dan `outputs/figures/waktu_vs_ukuran.png` (diringkas di D06 §5 dan D07 §2).
+
+**Benchmark khusus** (`python scripts/benchmark.py`; keluaran `outputs/benchmark_results.csv`, `outputs/benchmark_report.md`, `outputs/figures/benchmark.png`): waktu median dari beberapa pengulangan setelah pemanasan, dan memori puncak (`tracemalloc`).
+
+| Temuan | Angka (satu mesin cloud) |
+|---|---|
+| Held-Karp tumbuh eksponensial | k=10: 5,1 ms · k=14: 159 ms · k=16: 821 ms; rata-rata ×2,35 per tambahan satu titik (k ≥ 10) |
+| Memori Held-Karp ikut berlipat dua | k=10: 410 KB · k=12: 1,9 MB · k=14: 8,3 MB |
+| NN dan NN+2-opt polinomial | NN eksponen empiris ≈ 2 (O(n²)); 400 titik: NN 9,4 ms, NN+2-opt 72,7 ms |
+| Dijkstra mendekati O(V log V) | V=200 → 51.200 (×256): 0,195 → 212,6 ms; eksponen empiris 1,1–1,5 |
+| Pipeline S5 (41 titik) | sekitar 1,5 ms untuk NN+2-opt |
+
+Catatan: waktu NN+2-opt tidak mulus (lonjakan pada n=300) karena jumlah pass 2-opt berbeda antar instans, bukan karena kompleksitasnya berubah.
