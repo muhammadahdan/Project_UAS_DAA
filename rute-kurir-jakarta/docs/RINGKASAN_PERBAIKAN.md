@@ -1,0 +1,16 @@
+# Ringkasan Perbaikan Naskah JITUS (menanggapi review Bu Riny)
+
+Judul baru: *Optimasi Rute Kurir Last-Mile pada Jaringan Jalan Sintetis Jakarta Menggunakan Dijkstra, Held-Karp, dan Nearest Neighbor dengan Perbaikan 2-opt*. Naskah 10 halaman.
+
+| # | Catatan review | Tindak lanjut |
+|---|---|---|
+| 1 | Klaim "92%", tolerans, sebaran | 12,61%→1,03% ditulis sebagai penurunan gap relatif 91,8% (bukan penghematan jarak). NN optimal 11/85, NN+2-opt 63/85 (74,1%). Toleransi 1e-9 (hitungan tidak berubah sampai 1e-5). Tabel 4 baru: rata-rata, median, SD, maks, jumlah optimal per k. |
+| 2 | Penghematan S1–S5 | Dilaporkan 14,47; 32,36; 37,09; 121,00; 176,46 km. Gap S2 3,78%, S3 3,64%; S4/S5 tanpa optimum, 1,03% tidak digeneralisasi. |
+| 3 | Dataset sintetis | Judul menyebut jaringan sintetis; penjelasan gabungan 3 tetangga terdekat, 79 ruas, bobot simetris, densitas 9,18%, konektivitas; seed dan daftar instans (total 85) di repositori; jarak ≠ waktu/biaya. Uji ketahanan baru (`scripts/robustness_check.py`): 10 instans tambahan k=14–15 dan 75 instans pada 5 seed bobot graf independen; selisih NN+2-opt rata-rata 1,13% (maks 5,99%), 53/85 optimal. Topologi 3-tetangga tetap; hanya bobot ruas yang diundi ulang (dinyatakan di naskah). |
+| 4 | Urutan pelayanan vs jalur fisik | Subbab baru + Tabel 2 (contoh matriks, urutan optimal, jalur rekonstruksi, jumlah bobot ruas = biaya tur 44,399 km). |
+| 5 | Kompleksitas & pseudokode | Dijkstra: ruang O(V+E), (k+1) sumber O((k+1)(V+E)logV), matriks O(k²). Held-Karp pseudokode diselaraskan dengan kode (maju), init inf/pred, kasus k=0. 2-opt O(Pk²+Ak), batas 1000 putaran, semua 85 run konvergen (maks 4 sweep), semua optimum lokal terverifikasi; NN tie-break deterministik; 7,4 juta = skala ekspresi. |
+| 6 | Skalabilitas | Rasio 16/15 = 2,20 (rata-rata 10 pengulangan) vs 2,28 dari ekspresi k²2^k; "konsisten dengan tren eksponensial", bukan bukti formal. Ambang 15 = keputusan praktis: k=15 rata-rata 587 ms (maks 632 ms), k=16 rata-rata 1,29 s. Klaim lama "16 titik < 1 detik" dikoreksi. |
+| 7 | Benchmark | 10 pengulangan + 2 pemanasan (`run_benchmark_repeated.py`, hasil di `outputs/benchmark_*.csv`); Tabel 6 dan Gambar 1 melaporkan rata-rata, SD, median, min, maks. Rasio NN 100→400 = 12,6 (rata-rata); NN+2-opt 29,8; Dijkstra 1.029 vs V log V ≈ 524 (bukan jumlah operasi). Waktu dipecah preprocessing/solver/rekonstruksi: S5 NN+2-opt 1,73/0,79/0,02 ms; S3 Held-Karp 0,67/120,15/0,04 ms. Klaim "Dijkstra jauh lebih murah" dihapus. Tiga grafik terpisah (Held-Karp, heuristik, Dijkstra). |
+| 8 | Pengujian | 63 kasus (41 awal + 22 baru: tie, cap 2-opt, epsilon, graf terputus, Dijkstra sama panjang, jumlah bobot jalur = biaya tur, permutasi, determinisme); log di `outputs/test_evidence.txt`. Tabel 7 memisahkan tes fungsional dan validasi brute force 8/8. |
+| 9 | Abstrak/kesimpulan/referensi | 37,1% = rute optimal Held-Karp pada 85 instans; 1,03% hanya k=5–15; waktu sub-detik hanya konfigurasi terukur; kalimat "tidak ada alasan memakai heuristik" dilunakkan. Halaman 10 dirapikan. Metadata/DOI referensi perlu dicek akhir oleh penulis. |
+| 10 | Reproduksibilitas | `scripts/analyze_instances.py` (85 baris per instans + sweep/swap), `per_k_stats.csv`, README diperbarui, run dari checkout bersih sudah dicoba (~7 detik). Commit hash diisi setelah repositori diunggah ulang. |
