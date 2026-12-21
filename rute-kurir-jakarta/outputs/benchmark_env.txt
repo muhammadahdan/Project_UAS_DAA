@@ -4,4 +4,4 @@ CPU: AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD
 Python: 3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]
 pengulangan: 10, warm-up: 2
 Laptop: AMD Ryzen 5 5500U, RAM 8 GB DDR4-3200 (2x4 GB), SSD NVMe 512 GB.
-Mode daya laptop: [ISI MANUAL: contoh 'Balanced, dicolok charger']
+Mode daya laptop: mode daya dan proses latar tidak dikontrol
